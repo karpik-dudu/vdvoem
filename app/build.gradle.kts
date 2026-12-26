@@ -1,5 +1,4 @@
 import java.util.Properties
-import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
     id("com.android.application")
@@ -28,8 +27,8 @@ android {
         applicationId = "app.vdvoem"
         minSdk = 26
         targetSdk = 35
-        versionCode = 36
-        versionName = "0.24.0"
+        versionCode = 40
+        versionName = "0.26.2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -88,19 +87,6 @@ android {
     // Одна исходная локализация для общего UI и Android-уведомлений/виджетов.
     sourceSets["main"].res.srcDir("../composeApp/src/commonMain/composeResources")
     sourceSets["androidTest"].assets.srcDir("../core/data/schemas")
-    // The migrated dashboard comes from :composeApp; keep its legacy Android copy out of compilation.
-    sourceSets["main"].java.exclude("**/ui/dashboard/DashboardScreen.kt")
-}
-
-kotlin.sourceSets.named("main") {
-    // Legacy-копия сохранена локально; Android-хост использует общий экран из :composeApp.
-    kotlin.exclude("**/ui/dashboard/DashboardScreen.kt")
-}
-
-// AGP contributes app/src/main/java directly to KotlinCompile after Kotlin
-// source-set configuration; filter the task as the final compilation boundary.
-tasks.withType<KotlinCompile>().configureEach {
-    exclude("**/ui/dashboard/DashboardScreen.kt")
 }
 
 dependencies {
@@ -154,6 +140,7 @@ dependencies {
     // org.json в JVM-тестах не заглушка из android.jar, а рабочая реализация.
     testImplementation("org.json:json:20240303")
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
+    androidTestImplementation("com.squareup.okhttp3:mockwebserver:4.12.0")
     androidTestImplementation("androidx.test:runner:1.6.2")
     androidTestImplementation("androidx.test.uiautomator:uiautomator:2.3.0")
 }
